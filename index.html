@@ -1,0 +1,1320 @@
+
+<!DOCTYPE html>
+<html lang="en"> <!-- Defaults to light mode -->
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- SEO Meta Tags -->
+    <title>Reoffy Pakistan - Buy & Sell, Online Earning Marketplace</title>
+    <meta name="description" content="Reoffy Pakistan is a top online marketplace to buy and sell anything, find online jobs, and earn from home. A trusted alternative to OLX for mobiles, cars, property, and services in Pakistan.">
+    <meta name="keywords" content="Reoffy Pakistan, Reoffy Marketplace, Online Earning Website Pakistan, Best Marketplace in Pakistan, Buy and Sell in Pakistan, Work from Home Pakistan, Reoffy App, Trusted online earning sites in Pakistan, How to earn money online in Pakistan, Reoffy withdrawal and deposit system, Reoffy registration process, Online job platform Pakistan, Earn daily income from mobile, Reoffy referral system, Digital marketplace Pakistan, Sell services online Pakistan, Reoffy login and signup, OLX Pakistan, online product selling, online product buying, online jobs, pindi, online services, online products">
+    <meta name="author" content="Reoffy Pakistan">
+    <link rel="canonical" href="https://reoffypakistan.site" />
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="Reoffy Pakistan - Buy, Sell & Earn Online" />
+    <meta property="og:description" content="Pakistan's trusted digital marketplace for buying, selling, and finding online work. Join Reoffy to discover great deals and earning opportunities." />
+    <meta property="og:image" content="https://reoffypakistan.site/icons/icon-512x512.png" />
+    <meta property="og:url" content="https://reoffypakistan.site" />
+    <meta property="og:type" content="website" />
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Reoffy Pakistan - Buy, Sell & Earn Online">
+    <meta name="twitter:description" content="Pakistan's trusted digital marketplace for buying, selling, and finding online work. Join Reoffy to discover great deals and earning opportunities.">
+    <meta name="twitter:image" content="https://reoffypakistan.site/icons/icon-512x512.png">
+
+
+    <!-- PWA Manifest and Theme Color -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#10B981">
+
+    <!-- iOS PWA Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS File Link -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Tailwind Config needs to be inline to work with CDN correctly before body loads -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        'accent': '#10B981', 'accent-dark': '#059669', 'dark-bg': '#121212', 'dark-surface': '#1e1e1e',
+                        'dark-border': '#333333', 'light-bg': '#f3f4f6', 'light-surface': '#ffffff', 'light-border': '#e5e7eb',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-light-bg dark:bg-dark-bg">
+
+    <!-- Event Banner -->
+    <div id="event-banner-container" class="fixed top-[-200px] left-0 right-0 z-[150] transition-all duration-500 ease-in-out shadow-lg px-4 pt-2">
+        <div class="relative max-w-2xl mx-auto">
+            <a id="event-banner-link" href="#" class="block rounded-lg overflow-hidden">
+                <img id="event-banner-image" src="" alt="Special Event" class="w-full h-auto object-contain">
+            </a>
+            <button id="event-banner-close" class="absolute top-2 right-2 bg-black/50 text-white rounded-full w-7 h-7 flex items-center justify-center text-lg hover:bg-black/80 transition-colors">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    </div>
+    <!-- END: Event Banner -->
+
+    <div id="toast-notification">Toast Message</div>
+
+    <div class="w-full min-h-screen text-gray-800 dark:text-gray-100 relative">
+        
+        <!-- SCREEN: Home -->
+        <div id="home-screen" class="app-screen active no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex justify-between items-center sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border space-x-3">
+                    <div class="flex-grow relative">
+                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input id="home-search-input" type="text" placeholder="Search for Mobiles, Cars..." class="w-full bg-light-bg dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg py-2.5 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-accent" onkeyup="performSearch(event)">
+                    </div>
+                    <i id="theme-toggle" class="bi bi-moon-stars-fill text-xl cursor-pointer text-gray-700 dark:text-gray-300"></i>
+                </header>
+
+                <!-- PWA Install Banner -->
+                <div id="pwa-install-banner" class="hidden sticky top-[65px] z-10 bg-light-surface dark:bg-dark-surface p-3 shadow-md">
+                    <div class="flex items-center justify-between max-w-md mx-auto">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg mr-3 flex items-center justify-center bg-gray-100 dark:bg-dark-bg">
+                                <i class="bi bi-google-play text-accent text-2xl"></i>
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm">Install Reoffy Pakistan</p>
+                                <p class="text-xs text-gray-600 dark:text-gray-400">Add to your home screen for a better experience.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <button id="install-app-btn" class="bg-accent text-white font-bold text-sm px-4 py-1.5 rounded-full">Install</button>
+                            <button id="close-install-banner-btn" class="ml-2 text-gray-500 dark:text-gray-400 text-2xl"><i class="bi bi-x"></i></button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="p-4 space-y-6">
+                    <!-- Search Results will be shown here -->
+                    <div id="search-results-container" class="hidden">
+                        <div id="search-results-grid" class="grid grid-cols-2 gap-3"></div>
+                        <div id="search-no-results" class="hidden text-center py-10">
+                            <i class="bi bi-emoji-frown text-5xl text-gray-400"></i>
+                            <p class="mt-4 font-semibold">No Results Found</p>
+                            <p class="text-sm text-gray-500">Try searching for something else.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Default Home Content -->
+                    <div id="default-home-content">
+                        <div id="home-promotions-container" class="w-full h-36 bg-light-surface dark:bg-dark-surface rounded-lg overflow-hidden">
+                             <!-- Skeleton/Promotions will be loaded here -->
+                        </div>
+                        <div id="buy-packages-banner-home" class="bg-gradient-to-r from-accent to-emerald-600 text-white p-3 rounded-lg flex justify-between items-center cursor-pointer mt-6">
+                            <div><h3 class="font-bold">Buy Discounted Packages</h3><p class="text-xs">More Credits, More Savings!</p></div>
+                            <i class="bi bi-arrow-right-circle-fill text-2xl"></i>
+                        </div>
+                        <div class="overflow-x-auto no-scrollbar mt-6">
+                            <div id="home-category-container" class="flex space-x-6">
+                                <!-- Categories will be loaded here -->
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-3 text-sm text-gray-700 dark:text-gray-300 mt-6">
+                            <div class="flex-grow flex items-center bg-light-surface dark:bg-dark-surface p-2 rounded-lg shadow-sm cursor-pointer" onclick="openModal('city-selection-screen', 'home-location-filter-text')">
+                                <i class="bi bi-geo-alt-fill text-accent mr-2"></i>
+                                <span id="home-location-filter-text">All Pakistan</span>
+                            </div>
+                             <div class="flex-grow flex items-center bg-light-surface dark:bg-dark-surface p-2 rounded-lg shadow-sm cursor-pointer" onclick="openModal('brand-selection-screen', 'home-brand-filter-text')">
+                                <i class="bi bi-tags-fill text-accent mr-2"></i>
+                                <span id="home-brand-filter-text">All Brands</span>
+                            </div>
+                            <div class="flex items-center bg-light-surface dark:bg-dark-surface p-2 rounded-lg shadow-sm cursor-pointer" onclick="openModal('advanced-filters-modal')">
+                                <i class="bi bi-sliders mr-2"></i><span>Filters</span>
+                            </div>
+                        </div>
+                        
+                        <div id="ads-container">
+                             <div class="mt-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h2 class="text-lg font-semibold">Featured Ads</h2>
+                                    <span class="text-sm font-semibold text-accent cursor-pointer" onclick="navigateTo('featured-ads-list-screen')">See All</span>
+                                </div>
+                                <div id="featured-ads-grid" class="grid grid-cols-2 gap-3">
+                                    <!-- Ad Skeletons/Cards will be loaded here -->
+                                </div>
+                            </div>
+                            <div class="mt-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h2 class="text-lg font-semibold">Fresh Recommendations</h2>
+                                    <span class="text-sm font-semibold text-accent cursor-pointer" onclick="navigateTo('fresh-ads-list-screen')">See All</span>
+                                </div>
+                                <div id="fresh-recommendations-grid" class="grid grid-cols-2 gap-3">
+                                     <!-- Ad Skeletons/Cards will be loaded here -->
+                                </div>
+                            </div>
+                            <!-- Most Popular Section -->
+                             <div class="mt-6">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h2 class="text-lg font-semibold">Most Popular</h2>
+                                    <span class="text-sm font-semibold text-accent cursor-pointer" onclick="navigateTo('most-popular-ads-list-screen')">See All</span>
+                                </div>
+                                <div id="most-popular-grid" class="grid grid-cols-2 gap-3">
+                                     <!-- Ad Skeletons/Cards will be loaded here -->
+                                </div>
+                            </div>
+                        </div>
+                        <div id="no-ads-found-message" class="hidden text-center py-10">
+                            <i class="bi bi-search text-5xl text-gray-400"></i>
+                            <p class="mt-4 font-semibold">No Ads Found</p>
+                            <p class="text-sm text-gray-500">Try adjusting your filters or check back later.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Featured Ads List -->
+        <div id="featured-ads-list-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <div class="flex-grow relative">
+                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input id="featured-list-search-input" type="text" placeholder="Search in Featured Ads..." class="w-full bg-light-bg dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-accent" onkeyup="renderFeaturedAdsList()">
+                    </div>
+                </header>
+                <div class="p-4">
+                    <h1 class="text-xl font-bold mb-4">All Featured Ads</h1>
+                    <div id="featured-list-grid" class="grid grid-cols-2 gap-3"></div>
+                    <div id="featured-list-empty-state" class="hidden flex-col items-center justify-center h-[70vh] text-center p-8">
+                        <i class="bi bi-star-fill text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                        <h2 class="text-xl font-bold">No Featured Ads Found.</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mt-2">Check back later for promoted content.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Fresh Ads List -->
+        <div id="fresh-ads-list-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <div class="flex-grow relative">
+                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input id="fresh-list-search-input" type="text" placeholder="Search in Fresh Recommendations..." class="w-full bg-light-bg dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-accent" onkeyup="renderFreshAdsList()">
+                    </div>
+                </header>
+                <div class="p-4">
+                    <h1 class="text-xl font-bold mb-4">All Fresh Recommendations</h1>
+                    <div id="fresh-list-grid" class="grid grid-cols-2 gap-3"></div>
+                    <div id="fresh-list-empty-state" class="hidden flex-col items-center justify-center h-[70vh] text-center p-8">
+                        <i class="bi bi-cloud-slash-fill text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                        <h2 class="text-xl font-bold">No Ads Found.</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mt-2">Try searching for something else.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- SCREEN: Most Popular Ads List -->
+        <div id="most-popular-ads-list-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <div class="flex-grow relative">
+                        <i class="bi bi-search absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+                        <input id="most-popular-list-search-input" type="text" placeholder="Search in Most Popular Ads..." class="w-full bg-light-bg dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg py-2 pl-10 pr-4 focus:outline-none focus:ring-2 focus:ring-accent" onkeyup="renderMostPopularAdsList()">
+                    </div>
+                </header>
+                <div class="p-4">
+                    <h1 class="text-xl font-bold mb-4">All Most Popular Ads</h1>
+                    <div id="most-popular-list-grid" class="grid grid-cols-2 gap-3"></div>
+                    <div id="most-popular-list-empty-state" class="hidden flex-col items-center justify-center h-[70vh] text-center p-8">
+                        <i class="bi bi-graph-up-arrow text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                        <h2 class="text-xl font-bold">No Popular Ads Found.</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mt-2">Like ads to make them popular!</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Chats -->
+        <div id="chats-screen" class="app-screen no-flex">
+             <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border"><h1 class="text-xl font-bold">Chats</h1></header>
+                <div id="chat-list" class="divide-y divide-light-border dark:divide-dark-border"></div>
+                <div id="chat-empty-state" class="flex flex-col items-center justify-center h-[70vh] text-center p-8">
+                    <i class="bi bi-chat-dots-fill text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                    <h2 class="text-xl font-bold text-gray-800 dark:text-gray-200">No messages yet.</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">Start a conversation from a product page.</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Chat Detail -->
+        <div id="chat-detail-screen" class="app-screen bg-light-bg dark:bg-dark-bg">
+            <header class="p-4 flex items-center space-x-4 bg-light-surface dark:bg-dark-surface z-20 border-b border-light-border dark:border-dark-border flex-shrink-0">
+                <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                <img id="chat-detail-avatar" src="" alt="User" class="w-10 h-10 rounded-full object-cover">
+                <div>
+                    <div class="flex items-center">
+                        <h1 id="chat-detail-name" class="font-bold"></h1>
+                        <!-- Verified badge will be injected here by JS -->
+                    </div>
+                    <p id="chat-detail-product" class="text-xs text-gray-500 dark:text-gray-400"></p>
+                </div>
+            </header>
+            <div id="chat-messages-container" class="flex-grow overflow-y-auto p-4 flex flex-col space-y-4"></div>
+            <div class="p-2 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border flex-shrink-0">
+                <div class="flex items-center space-x-2">
+                    <input type="file" id="chat-image-input" class="hidden" accept="image/*" onchange="handleChatImageSelection(event)">
+                    <button onclick="document.getElementById('chat-image-input').click()" class="w-12 h-12 bg-gray-200 dark:bg-gray-600 text-gray-700 dark:text-gray-200 rounded-full flex-shrink-0 flex items-center justify-center"><i class="bi bi-paperclip text-xl"></i></button>
+                    <input id="chat-input" type="text" placeholder="Type a message..." class="w-full bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-full py-3 px-4 focus:outline-none focus:ring-2 focus:ring-accent">
+                    <button id="chat-send-btn" onclick="sendMessage()" class="w-12 h-12 bg-accent text-white rounded-full flex-shrink-0 flex items-center justify-center"><i class="bi bi-send-fill text-xl"></i></button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- SCREEN: Sell -->
+        <div id="sell-screen" class="app-screen bg-light-bg dark:bg-black no-flex">
+             <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-x-lg text-xl cursor-pointer" onclick="navigateTo('home-screen')"></i>
+                    <h1 class="text-lg font-semibold">Post your Ad</h1>
+                </header>
+                <div class="p-4 space-y-6">
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Upload Images (up to 5)*</label>
+                        <div class="bg-light-surface dark:bg-dark-surface rounded-lg p-4 border border-light-border dark:border-dark-border">
+                            <div id="image-preview-container" class="grid grid-cols-3 gap-2 mb-4"></div>
+                            <div id="upload-area">
+                                <input type="file" id="image-upload-input" multiple accept="image/*" class="hidden">
+                                <button onclick="document.getElementById('image-upload-input').click()" class="w-full flex items-center justify-center space-x-2 bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold py-3 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                    <i class="bi bi-camera-fill"></i>
+                                    <span>Add Images</span>
+                                </button>
+                                <p class="text-xs text-center mt-2 text-gray-500">You can upload image files up to 5MB in JPG, JPEG, PNG, or GIF formats.</p>
+                            </div>
+                        </div>
+                    </div>
+                     <div>
+                        <label for="sell-category" class="text-base font-semibold mb-2 block">Category*</label>
+                        <select id="sell-category" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                            <option disabled selected>Select a category</option>
+                        </select>
+                    </div>
+                     <div>
+                        <label for="sell-brand-model" class="text-base font-semibold mb-2 block">Brand & Model</label>
+                        <input id="sell-brand-model" list="brands-datalist" type="text" placeholder="e.g., Apple iPhone 14 Pro" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        <datalist id="brands-datalist">
+                            <!-- Brands from Admin Panel will be populated here -->
+                        </datalist>
+                    </div>
+                     <div>
+                        <label for="sell-condition" class="text-base font-semibold mb-2 block">Condition*</label>
+                        <select id="sell-condition" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                            <option>New</option>
+                            <option>Used</option>
+                            <option>Open Box</option>
+                            <option>Refurbished</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="sell-title" class="text-base font-semibold mb-2 block">Title*</label>
+                        <input id="sell-title" type="text" placeholder="Enter Ad Title" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                    </div>
+                    <div>
+                        <label for="sell-description" class="text-base font-semibold mb-2 block">Description</label>
+                        <textarea id="sell-description" rows="4" placeholder="Describe the item you are selling" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    </div>
+                    <div class="relative">
+                        <label for="sell-price" class="text-base font-semibold mb-2 block">Price*</label>
+                        <input id="sell-price" type="number" placeholder="Enter price (enter 0 for Free)" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 pr-10 focus:outline-none focus:ring-2 focus:ring-accent"><span class="absolute right-4 top-11 text-gray-500">Rs</span>
+                    </div>
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Location*</label>
+                         <div class="flex items-center space-x-2">
+                             <div class="flex-grow flex justify-between items-center bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 cursor-pointer" onclick="openModal('city-selection-screen', 'sell-location-text')">
+                                <span id="sell-location-text" class="text-gray-500 dark:text-gray-400">Select Location</span>
+                                <i class="bi bi-chevron-right text-gray-500"></i>
+                            </div>
+                            <button onclick="getCurrentLocation('sell-location-text')" class="p-3 bg-accent text-white rounded-lg flex-shrink-0"><i class="bi bi-geo-fill"></i></button>
+                         </div>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-semibold mb-2 block">Contact Info</h3>
+                        <div class="space-y-4 bg-light-surface dark:bg-dark-surface p-4 rounded-lg">
+                             <div>
+                                <label for="sell-contact-name" class="text-sm font-medium text-gray-600 dark:text-gray-400">Name</label>
+                                <input id="sell-contact-name" type="text" class="w-full bg-gray-200 dark:bg-gray-700 border border-light-border dark:border-dark-border rounded-lg p-3 mt-1 text-gray-500" disabled>
+                            </div>
+                             <div>
+                                <label for="sell-contact-phone" class="text-sm font-medium text-gray-600 dark:text-gray-400">Phone</label>
+                                <input id="sell-contact-phone" type="tel" class="w-full bg-gray-200 dark:bg-gray-700 border border-light-border dark:border-dark-border rounded-lg p-3 mt-1 text-gray-500" disabled>
+                            </div>
+                        </div>
+                    </div>
+                     <!-- New Payment Details Toggle -->
+                    <div class="bg-light-surface dark:bg-dark-surface p-4 rounded-lg">
+                        <label for="sell-show-payment" class="flex items-center justify-between cursor-pointer">
+                            <span class="font-semibold">Show payment info on ad?</span>
+                            <div class="relative">
+                                <input type="checkbox" id="sell-show-payment" class="sr-only">
+                                <div class="block bg-gray-200 dark:bg-gray-600 w-14 h-8 rounded-full"></div>
+                                <div class="dot absolute left-1 top-1 bg-white w-6 h-6 rounded-full transition"></div>
+                            </div>
+                        </label>
+                         <p class="text-xs text-gray-500 mt-2">If enabled, your saved Easypaisa/Jazzcash details will be visible to buyers on your ad page. Make sure your details are saved in Settings.</p>
+                    </div>
+                </div>
+                 <div class="sticky bottom-0 p-4 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm border-t border-light-border dark:border-dark-border">
+                    <button onclick="postNewAd()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors">Post Now</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Edit Ad -->
+        <div id="edit-ad-screen" class="app-screen bg-light-bg dark:bg-black no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-lg font-semibold">Edit Your Ad</h1>
+                </header>
+                <div class="p-4 space-y-6">
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Images (Cannot be changed)</label>
+                        <div class="bg-light-surface dark:bg-dark-surface rounded-lg p-4 border border-light-border dark:border-dark-border">
+                            <div id="edit-image-preview-container" class="grid grid-cols-3 gap-2">
+                                <!-- Existing images will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                     <div>
+                        <label class="text-base font-semibold mb-2 block">Price (Cannot be changed)</label>
+                        <div id="edit-price-display" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-700 dark:text-gray-300 border border-light-border dark:border-dark-border rounded-lg p-3"></div>
+                    </div>
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Category*</label>
+                        <select id="edit-category" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </select>
+                    </div>
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Title*</label>
+                        <input id="edit-title" type="text" placeholder="Enter Ad Title" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                    </div>
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Description</label>
+                        <textarea id="edit-description" rows="4" placeholder="Describe the item you are selling" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    </div>
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Location*</label>
+                        <div class="flex justify-between items-center bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 cursor-pointer" onclick="openModal('city-selection-screen', 'edit-location-text')">
+                            <span id="edit-location-text">Select Location</span>
+                            <i class="bi bi-chevron-right text-gray-500"></i>
+                        </div>
+                    </div>
+                </div>
+                 <div class="sticky bottom-0 p-4 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm border-t border-light-border dark:border-dark-border space-y-3">
+                    <button onclick="saveAdChanges()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors">Save Changes</button>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button id="edit-promote-button" onclick="openBoostModal(event, currentEditingAd.id)" class="w-full bg-yellow-400 hover:bg-yellow-500 text-black font-bold py-2.5 rounded-lg transition-colors">Promote Ad</button>
+                        <button onclick="deleteAd()" class="w-full bg-red-500 hover:bg-red-600 text-white font-bold py-2.5 rounded-lg transition-colors">Delete Ad</button>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- SCREEN: My Ads -->
+        <div id="my-ads-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex justify-between items-center sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border"><h1 class="text-xl font-bold">My Ads</h1></header>
+                
+                <div class="flex border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface sticky top-[65px] z-10">
+                    <button id="my-ads-active-tab" class="my-ads-tab active" onclick="switchMyAdsTab('active')">Active</button>
+                    <button id="my-ads-inactive-tab" class="my-ads-tab" onclick="switchMyAdsTab('inactive')">Inactive</button>
+                    <button id="my-ads-boosted-tab" class="my-ads-tab" onclick="switchMyAdsTab('boosted')">Boosted</button>
+                </div>
+
+                <div id="my-ads-list-container" class="p-4">
+                    <div id="my-ads-activation-alert" class="hidden"></div>
+                    <div id="my-ads-active-content" class="space-y-3"></div>
+                     <div id="my-ads-inactive-content" class="space-y-3 hidden"></div>
+                    <div id="my-ads-boosted-content" class="space-y-3 hidden"></div>
+                </div>
+
+                <div id="my-ads-empty-state" class="hidden flex-col items-center justify-center h-[60vh] text-center p-8">
+                    <i class="bi bi-file-earmark-post-fill text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                    <h2 id="my-ads-empty-state-title" class="text-xl font-bold">You have no active ads.</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">Tap the sell button to post a new ad.</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: My Orders -->
+        <div id="my-orders-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                 <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">My Orders</h1>
+                </header>
+                <div class="flex border-b border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface sticky top-[65px] z-10">
+                    <button id="my-orders-buying-tab" class="my-orders-tab active" onclick="switchMyOrdersTab('buying')">Buying</button>
+                    <button id="my-orders-selling-tab" class="my-orders-tab" onclick="switchMyOrdersTab('selling')">Selling</button>
+                    <button id="my-orders-history-tab" class="my-orders-tab" onclick="switchMyOrdersTab('history')">History</button>
+                </div>
+                <div class="p-4">
+                    <div id="my-orders-buying-content" class="space-y-4"></div>
+                    <div id="my-orders-selling-content" class="space-y-4 hidden"></div>
+                    <div id="my-orders-history-content" class="space-y-4 hidden"></div>
+                    <div id="my-orders-empty-state" class="hidden flex-col items-center justify-center h-[50vh] text-center">
+                         <i class="bi bi-box-seam text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                         <h2 class="text-xl font-bold">No orders found.</h2>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Order Detail (Full Page/Modal) -->
+        <div id="order-detail-screen" class="app-screen no-flex bg-light-bg dark:bg-dark-bg">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Order Details</h1>
+                </header>
+                <div id="order-detail-content" class="p-4 space-y-6">
+                    <!-- Content Injected via JS -->
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Favorite Ads -->
+        <div id="favorites-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Favorite Ads</h1>
+                </header>
+                <div class="p-4">
+                    <div id="favorites-grid" class="grid grid-cols-2 gap-3"></div>
+                    <div id="favorites-empty-state" class="hidden flex-col items-center justify-center h-[70vh] text-center p-8">
+                        <i class="bi bi-star-fill text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                        <h2 class="text-xl font-bold">No favorite ads yet.</h2>
+                        <p class="text-gray-600 dark:text-gray-400 mt-2">Tap the star icon on an ad to save it here.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Account -->
+        <div id="account-screen" class="app-screen no-flex">
+             <!-- This screen's content will be dynamically generated by updateAccountScreenView() -->
+        </div>
+        
+        <!-- SCREEN: Settings -->
+        <div id="settings-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Settings</h1>
+                </header>
+                <div class="p-4 space-y-8 pb-24">
+                    <!-- Personal Information Section -->
+                    <div>
+                        <h2 class="text-lg font-bold mb-4">Personal Information</h2>
+                        <div class="bg-light-surface dark:bg-dark-surface rounded-lg p-4 space-y-4">
+                             <div>
+                                <label class="text-sm text-gray-600 dark:text-gray-400">Store Name</label>
+                                <input id="settings-storename" type="text" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                            </div>
+                            <!-- UPDATED: Added Store Description and Categories for Editing -->
+                            <div>
+                                <label class="text-sm text-gray-600 dark:text-gray-400">Store Description</label>
+                                <textarea id="settings-store-desc" rows="3" placeholder="Describe your store..." class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3"></textarea>
+                            </div>
+                             <div>
+                                <label class="text-sm text-gray-600 dark:text-gray-400">Store Categories</label>
+                                <div id="settings-category-selector" class="grid grid-cols-3 gap-2 mt-1">
+                                    <!-- Categories will be injected here -->
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="text-sm text-gray-600 dark:text-gray-400">Username</label>
+                                <input id="settings-username" type="text" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                            </div>
+                            <div>
+                                <label class="text-sm text-gray-600 dark:text-gray-400">Email</label>
+                                <input id="settings-email" type="email" class="w-full mt-1 bg-gray-200 dark:bg-gray-700 border border-light-border dark:border-dark-border rounded-lg p-3 text-gray-500" disabled>
+                            </div>
+                            <div>
+                                <label class="text-sm text-gray-600 dark:text-gray-400">Phone Number (for WhatsApp)</label>
+                                <input id="settings-phone" type="tel" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                            </div>
+                            <button onclick="savePersonalInformation()" class="w-full bg-accent text-white font-bold py-3 rounded-lg mt-2">Save Info</button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods Section -->
+                    <div>
+                        <h2 class="text-lg font-bold mb-4">Payment Methods</h2>
+                        <div id="payment-methods-container" class="bg-light-surface dark:bg-dark-surface rounded-lg p-4 space-y-6">
+                             <div class="space-y-4">
+                                <h3 class="font-semibold text-accent">Easypaisa Details</h3>
+                                <div>
+                                    <label class="text-sm text-gray-600 dark:text-gray-400">Account Title</label>
+                                    <input id="easypaisa-name" type="text" placeholder="e.g. John Doe" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                                </div>
+                                <div>
+                                    <label class="text-sm text-gray-600 dark:text-gray-400">Account Number</label>
+                                    <input id="easypaisa-number" type="tel" placeholder="e.g. 03xxxxxxxxx" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                                </div>
+                            </div>
+                             <div class="space-y-4">
+                                <h3 class="font-semibold text-accent">Jazzcash Details</h3>
+                                <div>
+                                    <label class="text-sm text-gray-600 dark:text-gray-400">Account Title</label>
+                                    <input id="jazzcash-name" type="text" placeholder="e.g. John Doe" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                                </div>
+                                <div>
+                                    <label class="text-sm text-gray-600 dark:text-gray-400">Account Number</label>
+                                    <input id="jazzcash-number" type="tel" placeholder="e.g. 03xxxxxxxxx" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                                </div>
+                            </div>
+                            <button onclick="savePaymentDetails()" class="w-full bg-accent text-white font-bold py-3 rounded-lg mt-2">Save Payment Details</button>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Create Store -->
+        <div id="create-store-screen" class="app-screen bg-light-bg dark:bg-black no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center justify-between sticky top-0 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <h1 class="text-lg font-semibold">Create Your Store</h1>
+                    <button onclick="skipStoreCreation()" class="text-sm font-semibold text-accent">Skip for Now</button>
+                </header>
+                <div class="p-4 space-y-6 pb-24">
+                    <p class="text-sm text-gray-600 dark:text-gray-400">Set up your store to build trust with buyers and sell more effectively. Your store name will be shown publicly on your ads.</p>
+                    
+                    <!-- Avatar Upload Section -->
+                    <div class="flex flex-col items-center pt-2 pb-4">
+                        <div class="relative group">
+                            <img id="store-avatar-preview" src="https://i.pravatar.cc/150" class="w-24 h-24 rounded-full object-cover border-4 border-light-surface dark:border-dark-surface shadow-md">
+                            <div onclick="document.getElementById('store-avatar-input').click()" class="absolute inset-0 bg-black/50 rounded-full flex items-center justify-center text-white text-3xl cursor-pointer opacity-0 group-hover:opacity-100 transition-opacity">
+                                <i class="bi bi-camera-fill"></i>
+                            </div>
+                        </div>
+                        <input type="file" id="store-avatar-input" class="hidden" accept="image/*" onchange="handleStoreAvatarSelection(event)">
+                        <p class="text-sm text-gray-500 mt-3">Upload a store logo or profile picture</p>
+                    </div>
+
+                    <div>
+                        <label for="store-name" class="text-base font-semibold mb-2 block">Store Name*</label>
+                        <input id="store-name" type="text" placeholder="e.g., Karachi Gadget Hub" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                    </div>
+
+                    <div>
+                        <label class="text-base font-semibold mb-2 block">Store Categories*</label>
+                        <div id="store-category-selector" class="grid grid-cols-3 sm:grid-cols-4 gap-2">
+                            <!-- Category buttons will be injected here -->
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="store-description" class="text-base font-semibold mb-2 block">Store Description</label>
+                        <textarea id="store-description" rows="4" placeholder="Describe your store and what you sell..." class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent"></textarea>
+                    </div>
+
+                    <div>
+                        <h3 class="text-base font-semibold mb-2 block">Contact & Payment Info</h3>
+                        <div class="bg-light-surface dark:bg-dark-surface p-4 rounded-lg space-y-4">
+                            <div>
+                                <label for="store-whatsapp" class="text-sm font-medium text-gray-600 dark:text-gray-400">WhatsApp Number</label>
+                                <input id="store-whatsapp" type="tel" placeholder="e.g., 03xxxxxxxxx" class="w-full mt-1 bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                            </div>
+                             <div class="space-y-4 pt-2">
+                                <h4 class="font-semibold text-accent text-sm">Easypaisa Details (Optional)</h4>
+                                <input id="store-easypaisa-name" type="text" placeholder="Account Title" class="w-full bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                                <input id="store-easypaisa-number" type="tel" placeholder="Account Number" class="w-full bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                            </div>
+                             <div class="space-y-4 pt-2">
+                                <h4 class="font-semibold text-accent text-sm">Jazzcash Details (Optional)</h4>
+                                <input id="store-jazzcash-name" type="text" placeholder="Account Title" class="w-full bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                                <input id="store-jazzcash-number" type="tel" placeholder="Account Number" class="w-full bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border rounded-lg p-3">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="sticky bottom-0 p-4 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm border-t border-light-border dark:border-dark-border">
+                    <button onclick="handleStoreCreation()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors">Create My Store</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Invite Friends -->
+        <div id="invite-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Invite Friends</h1>
+                </header>
+                <div class="p-6 text-center">
+                    <i class="bi bi-gift-fill text-6xl text-accent"></i>
+                    <h2 class="text-2xl font-bold mt-4">Invite & Earn Rewards!</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">Share your referral code with friends. When they sign up, you'll both get rewards as defined by the platform!</p>
+                    
+                    <div id="invite-stats-container" class="my-8 grid grid-cols-2 gap-4 text-center">
+                        <!-- Stats will be loaded here by JS -->
+                    </div>
+
+                    <div class="my-8">
+                        <p class="text-sm text-gray-500 mb-2">Your Unique Referral Code</p>
+                        <div id="referral-code-display" class="dotted-border p-4 rounded-lg text-2xl font-mono tracking-widest font-bold text-gray-800 dark:text-gray-200">
+                            LOADING...
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <button onclick="copyReferralCode()" class="w-full bg-accent text-white font-bold py-3 rounded-lg flex items-center justify-center space-x-2">
+                            <i class="bi bi-clipboard-check-fill"></i>
+                            <span>Copy Code</span>
+                        </button>
+                        <button onclick="copyReferralLink()" class="w-full bg-gray-700 text-white font-bold py-3 rounded-lg flex items-center justify-center space-x-2">
+                            <i class="bi bi-link-45deg"></i>
+                            <span>Copy Referral Link</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Monetization -->
+        <div id="monetization-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Monetization</h1>
+                </header>
+                <div id="monetization-content-container">
+                     <!-- Content will be generated here -->
+                </div>
+            </main>
+        </div>
+
+
+        <!-- SCREEN: LOGIN / SIGNUP -->
+        <div id="auth-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold ml-4">Welcome</h1>
+                </header>
+                <div class="auth-container">
+                    <div class="auth-toggle-buttons bg-light-surface dark:bg-dark-surface">
+                        <button id="auth-login-btn" class="auth-toggle-button active" onclick="switchAuthForm('login')">Login</button>
+                        <button id="auth-signup-btn" class="auth-toggle-button" onclick="switchAuthForm('signup')">Sign Up</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <div id="login-form-container" class="space-y-5">
+                        <button onclick="handleGoogleAuth()" class="w-full flex items-center justify-center space-x-3 bg-white dark:bg-gray-800 border border-light-border dark:border-dark-border rounded-lg py-3 font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" class="w-6 h-6" alt="Google Icon">
+                            <span>Continue with Google</span>
+                        </button>
+                        <div class="flex items-center text-center"><span class="flex-grow border-t border-light-border dark:border-dark-border"></span><span class="px-3 text-sm text-gray-500">OR</span><span class="flex-grow border-t border-light-border dark:border-dark-border"></span></div>
+                        
+                        <div>
+                            <label class="text-base font-semibold mb-2 block">Email</label>
+                            <input id="login-email" type="email" placeholder="Enter your email" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label class="text-base font-semibold mb-2 block">Password</label>
+                            <input id="login-password" type="password" placeholder="Enter your password" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <button id="login-submit-btn" onclick="handleLogin()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors">Login</button>
+                        <div id="login-status" class="text-center mt-4 text-sm h-4"></div>
+                    </div>
+                    
+                    <!-- Signup Form -->
+                    <div id="signup-form-container" class="space-y-4 hidden">
+                         <button onclick="handleGoogleAuth()" class="w-full flex items-center justify-center space-x-3 bg-white dark:bg-gray-800 border border-light-border dark:border-dark-border rounded-lg py-3 font-semibold hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                            <img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" class="w-6 h-6" alt="Google Icon">
+                            <span>Continue with Google</span>
+                        </button>
+                        <div class="flex items-center text-center"><span class="flex-grow border-t border-light-border dark:border-dark-border"></span><span class="px-3 text-sm text-gray-500">OR</span><span class="flex-grow border-t border-light-border dark:border-dark-border"></span></div>
+
+                        <div>
+                            <label class="text-base font-semibold mb-2 block">Username</label>
+                            <input id="signup-username" type="text" placeholder="Choose a username" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                         <div>
+                            <label class="text-base font-semibold mb-2 block">Email</label>
+                            <input id="signup-email" type="email" placeholder="Enter your email" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label class="text-base font-semibold mb-2 block">Phone Number</label>
+                            <input id="signup-number" type="tel" placeholder="Enter your phone number" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label class="text-base font-semibold mb-2 block">Password</label>
+                            <input id="signup-password" type="password" placeholder="Create a password" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <div>
+                            <label class="text-base font-semibold mb-2 block">Referral Code (Optional)</label>
+                            <input id="signup-referral-code" type="text" placeholder="Enter referral code" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                        </div>
+                        <button id="signup-submit-btn" onclick="handleSignup()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors mt-2">Sign Up</button>
+                        <div id="signup-status" class="text-center mt-4 text-sm h-4"></div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+
+        <!-- SCREEN: Product Detail -->
+        <div id="product-detail-screen" class="app-screen bg-light-bg dark:bg-black no-flex">
+             <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center justify-between sticky top-0 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm z-20">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i><h1 class="text-xl font-bold text-accent">Reoffy Pakistan</h1>
+                </header>
+                <div class="pb-24">
+                    <div id="product-image-slider" class="relative bg-black h-72"></div>
+                    <div class="p-4 space-y-5">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <p id="product-detail-price" class="text-3xl font-extrabold text-gray-900 dark:text-white"></p>
+                                <h2 id="product-detail-title" class="text-xl font-bold mt-1 text-gray-800 dark:text-gray-200"></h2>
+                            </div>
+                            <div class="flex space-x-4 text-2xl mt-1 text-gray-500 dark:text-gray-400">
+                                <div class="flex flex-col items-center cursor-pointer" onclick="handleDetailFavoriteClick(event)">
+                                    <i id="detail-favorite-icon" class="bi bi-star"></i>
+                                    <span id="detail-favorite-count" class="text-xs font-bold">0</span>
+                                    <span class="text-xs">Favorite</span>
+                                </div>
+                                <div class="flex flex-col items-center cursor-pointer" onclick="handleDetailLikeClick(event)">
+                                    <i id="detail-like-icon" class="bi bi-heart"></i>
+                                    <span id="detail-like-count" class="text-xs font-bold">0</span>
+                                    <span class="text-xs">Like</span>
+                                </div>
+                                <div class="flex flex-col items-center cursor-pointer" onclick="shareProduct()">
+                                    <i class="bi bi-share-fill"></i>
+                                    <span class="text-xs mt-1">Share</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex justify-between items-center text-sm">
+                             <div class="flex items-center space-x-2 text-gray-600 dark:text-gray-400">
+                                <i class="bi bi-geo-alt"></i>
+                                <span id="product-detail-location"></span>
+                            </div>
+                             <div class="flex items-center space-x-2 text-gray-600 dark:text-gray-400">
+                                <i class="bi bi-eye"></i>
+                                <span id="product-detail-visitors">0 Views</span>
+                            </div>
+                            <span id="product-detail-time" class="text-gray-500"></span>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold mb-3">Details</h3>
+                            <div id="product-details-table" class="bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg"></div>
+                        </div>
+                        
+                        <div id="product-detail-event-banner-placeholder" class="my-5 hidden"></div>
+
+                        <div>
+                            <h3 class="text-lg font-bold mb-2">Description</h3>
+                            <p id="product-detail-description" class="text-gray-700 dark:text-gray-300 leading-relaxed space-y-1 whitespace-pre-wrap"></p>
+                        </div>
+                        
+                        <!-- SELLER INFO BLOCK -->
+                        <div id="seller-info" class="bg-light-surface dark:bg-dark-surface p-4 rounded-lg border border-light-border dark:border-dark-border">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-3 flex-grow overflow-hidden cursor-pointer" onclick="viewPublicProfile(currentViewingAd.uid)">
+                                    <img id="seller-info-avatar" src="" class="w-12 h-12 rounded-full object-cover" alt="Seller">
+                                    <div class="overflow-hidden">
+                                        <p class="text-sm text-gray-500 dark:text-gray-400">Posted by</p>
+                                        <div class="flex items-center">
+                                            <p class="font-bold text-lg truncate" id="seller-info-name"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div id="follow-action-container" class="ml-2 flex-shrink-0"></div>
+                            </div>
+                            <hr class="my-3 border-light-border dark:border-dark-border">
+                            <div class="flex justify-around text-center">
+                                <div>
+                                    <i class="bi bi-calendar-check-fill text-xl text-gray-500"></i>
+                                    <p class="font-semibold text-sm" id="seller-member-since"></p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Member Since</p>
+                                </div>
+                                <div>
+                                    <i class="bi bi-file-earmark-text-fill text-xl text-gray-500"></i>
+                                    <p class="font-semibold text-sm" id="seller-active-ads"></p>
+                                    <p class="text-xs text-gray-500 dark:text-gray-400">Active Ads</p>
+                                </div>
+                            </div>
+                        </div>
+
+                         <!-- Seller Payment Info Block -->
+                        <div id="seller-payment-info" class="hidden">
+                            <h3 class="text-lg font-bold mb-2">Payment Details</h3>
+                            <div id="seller-payment-details-container" class="bg-light-surface dark:bg-dark-surface p-4 rounded-lg border border-light-border dark:border-dark-border space-y-4"></div>
+                        </div>
+
+                        <div class="text-center">
+                            <a href="#" class="text-sm text-gray-600 dark:text-gray-400 hover:underline flex items-center justify-center space-x-2">
+                                <i class="bi bi-flag"></i>
+                                <span>Report this ad</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Related Ads Section -->
+                    <div id="related-ads-section" class="mt-6" style="display: none;">
+                        <div class="flex justify-between items-center px-4 mb-3">
+                            <h3 class="text-lg font-bold">You might also like</h3>
+                            <span class="text-sm font-semibold text-accent cursor-pointer" onclick="navigateTo('featured-ads-list-screen')">See All</span>
+                        </div>
+                        <div class="overflow-x-auto no-scrollbar">
+                            <div id="related-ads-container" class="flex space-x-3 px-4"></div>
+                        </div>
+                    </div>
+
+                </div>
+            </main>
+        </div>
+
+
+        <!-- SCREEN: Public Profile -->
+        <div id="public-profile-screen" class="app-screen no-flex">
+             <!-- This screen's content will be dynamically generated by viewPublicProfile() -->
+        </div>
+
+        <!-- SCREEN: Plans -->
+        <div id="plans-screen" class="app-screen no-flex">
+             <main class="main-content no-scrollbar pb-24">
+                 <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border"><i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i><h1 class="text-xl font-bold">Buy a Package</h1></header>
+                <div id="plans-container" class="p-4 space-y-4"></div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Payment -->
+        <div id="payment-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Complete Payment</h1>
+                </header>
+                <div class="p-4 space-y-6">
+                    <div>
+                        <h3 class="text-base font-semibold mb-3">1. Select Payment Method</h3>
+                        <div class="grid grid-cols-3 gap-2">
+                            <div id="easypaisa-tab" class="payment-tab active border-2 rounded-lg p-3 text-center cursor-pointer flex flex-col items-center justify-center" onclick="selectPaymentMethod('easypaisa')"><img id="easypaisa-icon" src="" class="h-6 object-contain mb-1" alt="EP"><span class="text-xs font-bold">Easypaisa</span></div>
+                            <div id="jazzcash-tab" class="payment-tab border-2 rounded-lg p-3 text-center cursor-pointer flex flex-col items-center justify-center" onclick="selectPaymentMethod('jazzcash')"><img id="jazzcash-icon" src="" class="h-6 object-contain mb-1" alt="JC"><span class="text-xs font-bold">Jazzcash</span></div>
+                            <div id="giftcode-tab" class="payment-tab border-2 rounded-lg p-3 text-center cursor-pointer flex flex-col items-center justify-center" onclick="selectPaymentMethod('giftcode')"><i class="bi bi-gift-fill text-xl text-pink-500 mb-1"></i><span class="text-xs font-bold">Gift Code</span></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Manual Payment Section -->
+                    <div id="manual-payment-section">
+                        <div>
+                            <h3 class="text-base font-semibold mb-3">2. Send <span id="payment-amount-text" class="text-accent"></span> to this account</h3>
+                            <div id="payment-details-easypaisa" class="bg-light-surface dark:bg-dark-surface rounded-lg p-4 space-y-3">
+                                <div class="flex justify-between items-center"><span class="text-gray-500">Account Title:</span><span id="easypaisa-title" class="font-semibold"></span></div>
+                                <div class="flex justify-between items-center"><span class="text-gray-500">Account Number:</span><div class="flex items-center space-x-2"><span id="easypaisa-acc" class="font-semibold"></span><i class="bi bi-clipboard-check-fill text-accent cursor-pointer" onclick="copyToClipboard('easypaisa-acc')"></i></div></div>
+                            </div>
+                             <div id="payment-details-jazzcash" class="bg-light-surface dark:bg-dark-surface rounded-lg p-4 space-y-3 hidden">
+                                <div class="flex justify-between items-center"><span class="text-gray-500">Account Title:</span><span id="jazzcash-title" class="font-semibold"></span></div>
+                                <div class="flex justify-between items-center"><span class="text-gray-500">Account Number:</span><div class="flex items-center space-x-2"><span id="jazzcash-acc" class="font-semibold"></span><i class="bi bi-clipboard-check-fill text-accent cursor-pointer" onclick="copyToClipboard('jazzcash-acc')"></i></div></div>
+                            </div>
+                        </div>
+                         <div class="mt-6">
+                            <h3 class="text-base font-semibold mb-3">3. Submit your payment details</h3>
+                            <div class="space-y-4">
+                                <input id="transaction-id-input" type="text" placeholder="Enter Transaction ID (TID)" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent">
+                                <div>
+                                    <input type="file" id="screenshot-input" class="hidden" accept="image/*" onchange="updateScreenshotName()">
+                                    <button onclick="document.getElementById('screenshot-input').click()" class="w-full flex justify-between items-center bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold py-3 px-4 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                                        <span id="screenshot-label">Upload Screenshot</span>
+                                        <i class="bi bi-upload"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Gift Code Section -->
+                    <div id="giftcode-section" class="hidden">
+                        <h3 class="text-base font-semibold mb-3">Enter Gift Code</h3>
+                        <p class="text-sm text-gray-500 mb-4">If you have a gift code from an admin or promotion, enter it below to activate your plan instantly.</p>
+                        <input id="gift-code-input" type="text" placeholder="Enter Code Here" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:outline-none focus:ring-2 focus:ring-accent font-mono uppercase tracking-widest text-center text-lg">
+                    </div>
+
+                </div>
+                <div class="sticky bottom-0 p-4 bg-light-surface/80 dark:bg-black/80 backdrop-blur-sm border-t border-light-border dark:border-dark-border">
+                    <button id="submit-payment-btn" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors" onclick="submitForReview()">Submit for Review</button>
+                </div>
+            </main>
+        </div>
+        
+        <!-- SCREEN: Transaction History -->
+        <div id="transaction-history-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                 <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Transaction History</h1>
+                </header>
+                <div id="transaction-list" class="p-4 space-y-3"></div>
+                <div id="transaction-empty-state" class="hidden flex-col items-center justify-center h-[70vh] text-center p-8">
+                    <i class="bi bi-receipt text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                    <h2 class="text-xl font-bold">No transactions yet.</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">Your payment history will appear here.</p>
+                </div>
+            </main>
+        </div>
+
+        <!-- SCREEN: Pending Approval -->
+        <div id="pending-approval-screen" class="app-screen no-flex">
+             <main class="main-content no-scrollbar pb-24">
+                 <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Status</h1>
+                </header>
+                <div class="flex flex-col items-center justify-center h-[70vh] text-center p-8">
+                    <i class="bi bi-clock-history text-6xl text-yellow-500 mb-4"></i>
+                    <h2 class="text-2xl font-bold">Request Submitted</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2 max-w-sm">Your payment is being reviewed. Your plan will be activated within 24 hours after approval. Thank you for your patience.</p>
+                    <button class="mt-8 bg-accent text-white font-bold py-3 px-8 rounded-lg" onclick="navigateTo('home-screen')">Go to Home</button>
+                </div>
+            </main>
+        </div>
+
+         <!-- SCREEN: Mailbox -->
+        <div id="mailbox-screen" class="app-screen no-flex">
+            <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Mailbox</h1>
+                </header>
+                <div id="mailbox-list" class="divide-y divide-light-border dark:divide-dark-border"></div>
+                <div id="mailbox-empty-state" class="hidden flex-col items-center justify-center h-[70vh] text-center p-8">
+                    <i class="bi bi-envelope-open-fill text-6xl text-gray-400 dark:text-gray-600 mb-4"></i>
+                    <h2 class="text-xl font-bold">No messages yet.</h2>
+                    <p class="text-gray-600 dark:text-gray-400 mt-2">Announcements from us will appear here.</p>
+                </div>
+            </main>
+        </div>
+        
+        <!-- SCREEN: Privacy Policy -->
+        <div id="privacy-policy-screen" class="app-screen no-flex">
+             <main class="main-content no-scrollbar pb-24">
+                <header class="p-4 flex items-center space-x-4 sticky top-0 bg-light-surface/80 dark:bg-dark-bg/80 backdrop-blur-sm z-20 border-b border-light-border dark:border-dark-border">
+                    <i class="bi bi-arrow-left text-xl cursor-pointer" onclick="goBack()"></i>
+                    <h1 class="text-xl font-bold">Privacy Policy</h1>
+                </header>
+                <div class="p-6 prose dark:prose-invert">
+                    <h2>Privacy Policy for Reoffy Pakistan</h2>
+                    <p><strong>Last updated:</strong> September 27, 2025</p>
+                    <p>This Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.</p>
+                    <p>We use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.</p>
+                    
+                    <h3>Collecting and Using Your Personal Data</h3>
+                    <h4>Types of Data Collected</h4>
+                    <p><strong>Personal Data:</strong> While using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to: Email address, Username, Phone number.</p>
+                    <p><strong>Usage Data:</strong> Usage Data is collected automatically when using the Service. This may include information such as Your Device's Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.</p>
+                    
+                     <h3>Contact Us</h3>
+                    <p>If you have any questions about this Privacy Policy, You can contact us through the Help Center.</p>
+                </div>
+            </main>
+        </div>
+
+    </div>
+
+    <!-- FOOTER & MODALS -->
+    
+    <!-- UPDATED: Product Detail Footer -->
+    <div id="product-detail-footer" style="display: none;" class="fixed bottom-0 left-0 right-0 p-3 bg-light-surface dark:bg-black border-t border-light-border dark:border-dark-border z-30">
+         <div class="max-w-md mx-auto grid grid-cols-3 gap-2">
+            <button id="whatsapp-order-btn" onclick="orderOnWhatsApp()" class="flex flex-col items-center justify-center bg-green-100 dark:bg-green-900 text-green-700 dark:text-green-300 p-2 rounded-lg font-bold disabled:opacity-50 disabled:cursor-not-allowed">
+                <i class="bi bi-whatsapp text-xl"></i>
+                <span class="text-[10px]">WhatsApp</span>
+            </button>
+            <button class="flex flex-col items-center justify-center bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 p-2 rounded-lg font-bold" onclick="startChat()">
+                <i class="bi bi-chat-dots-fill text-xl"></i>
+                <span class="text-[10px]">Chat</span>
+            </button>
+            <button class="flex items-center justify-center bg-accent text-white p-2 rounded-lg font-bold" onclick="openOrderModal()">
+                Order Now
+            </button>
+        </div>
+    </div>
+    
+    <nav id="main-nav" class="fixed bottom-0 left-0 right-0 h-20 bg-light-surface dark:bg-dark-surface border-t border-light-border dark:border-dark-border flex justify-around items-center pt-2 z-40">
+        <a href="#" class="nav-item text-center text-accent w-1/5" data-target="home-screen"><i class="bi bi-house-fill text-2xl"></i><span class="text-xs block font-medium">Home</span></a>
+        <a href="#" class="nav-item text-center text-gray-500 dark:text-gray-400 w-1/5" data-target="chats-screen"><i class="bi bi-chat-dots-fill text-2xl"></i><span class="text-xs block">Chats</span></a>
+        <div class="w-1/5"></div>
+        <a href="#" class="nav-item text-center text-gray-500 dark:text-gray-400 w-1/5" data-target="my-ads-screen"><i class="bi bi-file-earmark-text-fill text-2xl"></i><span class="text-xs block">My Ads</span></a>
+        <a href="#" class="nav-item text-center text-gray-500 dark:text-gray-400 w-1/5 relative" data-target="account-screen">
+            <i class="bi bi-person-fill text-2xl"></i>
+            <span class="text-xs block">Account</span>
+            <span id="account-nav-dot" class="absolute top-1 right-5 w-2.5 h-2.5 bg-red-500 rounded-full hidden border-2 border-white dark:border-dark-surface"></span>
+        </a>
+    </nav>
+    
+    <div id="nav-sell-button"><a href="#" class="nav-item" data-target="sell-screen"><i class="bi bi-plus-lg"></i></a></div>
+    
+    <!-- MODAL: Order Modal (P2P System) -->
+    <div id="order-modal" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('order-modal')">
+        <div id="order-modal-content" class="absolute bottom-0 left-0 right-0 max-h-[90vh] bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Place Order</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('order-modal')"></i>
+            </div>
+            <div class="overflow-y-auto no-scrollbar pb-2">
+                <!-- Top Box: Product & Seller Info -->
+                <div class="bg-light-surface dark:bg-dark-surface p-3 rounded-lg border border-light-border dark:border-dark-border mb-4">
+                    <div class="flex items-center space-x-3 mb-3">
+                        <img id="order-modal-img" src="" class="w-16 h-16 rounded object-cover">
+                        <div>
+                            <p id="order-modal-title" class="font-bold truncate max-w-[200px]"></p>
+                            <p id="order-modal-price" class="text-accent font-bold"></p>
+                        </div>
+                    </div>
+                    <div class="border-t border-light-border dark:border-dark-border pt-2">
+                        <p class="text-xs font-bold text-gray-500 uppercase mb-1">Seller Payment Details</p>
+                        <div id="order-seller-payment-info" class="text-sm">
+                            <p class="text-red-500 text-xs italic">Loading...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Middle Box: Address -->
+                <div class="mb-4">
+                    <label class="block text-sm font-semibold mb-1">Delivery Address</label>
+                    <textarea id="order-address" rows="3" placeholder="Enter your full delivery address..." class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3 focus:ring-2 focus:ring-accent"></textarea>
+                </div>
+
+                <!-- Bottom Box: Proof -->
+                <div class="space-y-3">
+                    <p class="text-sm font-semibold">Payment Proof</p>
+                    <input id="order-sender-name" type="text" placeholder="Sender Name" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3">
+                    <input id="order-account-number" type="tel" placeholder="Sender Account Number" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3">
+                    <input id="order-tid" type="text" placeholder="Transaction ID (TID)" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3">
+                    
+                    <div>
+                        <input type="file" id="order-screenshot-input" class="hidden" accept="image/*" onchange="updateOrderScreenshotName()">
+                        <button onclick="document.getElementById('order-screenshot-input').click()" class="w-full flex justify-between items-center bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-semibold py-3 px-4 rounded-lg hover:bg-gray-300 dark:hover:bg-gray-600 transition">
+                            <span id="order-screenshot-label">Upload Screenshot</span>
+                            <i class="bi bi-upload"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-2 space-y-2">
+                <button id="submit-order-btn" onclick="submitOrder()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg text-lg transition-colors">Submit Order</button>
+                <button onclick="startChat(); closeModal('order-modal');" class="w-full bg-transparent border border-accent text-accent font-bold py-3 rounded-lg">Continue to Chat</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: City Selection -->
+    <div id="city-selection-screen" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('city-selection-screen')">
+        <div id="city-selection-modal-content" class="absolute bottom-0 left-0 right-0 h-[80vh] bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Select City</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('city-selection-screen')"></i>
+            </div>
+            <input type="text" id="city-search-input" placeholder="Search for a city..." class="w-full p-3 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border mb-4" onkeyup="filterList('city-search-input', 'city-list-container')">
+            <div class="overflow-y-auto no-scrollbar">
+                <ul id="city-list-container" class="divide-y divide-light-border dark:divide-dark-border">
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Brand Selection -->
+    <div id="brand-selection-screen" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('brand-selection-screen')">
+        <div id="brand-selection-modal-content" class="absolute bottom-0 left-0 right-0 h-[80vh] bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Select Brand</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('brand-selection-screen')"></i>
+            </div>
+            <input type="text" id="brand-search-input" placeholder="Search for a brand..." class="w-full p-3 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border mb-4" onkeyup="filterList('brand-search-input', 'brand-list-container')">
+            <div class="overflow-y-auto no-scrollbar">
+                <ul id="brand-list-container" class="divide-y divide-light-border dark:divide-dark-border">
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL: Advanced Filters -->
+    <div id="advanced-filters-modal" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('advanced-filters-modal')">
+        <div id="advanced-filters-modal-content" class="absolute bottom-0 left-0 right-0 bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Filters</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('advanced-filters-modal')"></i>
+            </div>
+            <div class="space-y-4 p-2">
+                <h3 class="font-semibold text-lg">Price Range (Rs)</h3>
+                <div class="grid grid-cols-2 gap-4">
+                    <div>
+                        <label for="min-price" class="text-sm">Minimum</label>
+                        <input type="number" id="min-price" placeholder="e.g., 5000" class="w-full mt-1 p-2 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                    </div>
+                    <div>
+                        <label for="max-price" class="text-sm">Maximum</label>
+                        <input type="number" id="max-price" placeholder="e.g., 50000" class="w-full mt-1 p-2 rounded-lg bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border">
+                    </div>
+                </div>
+            </div>
+            <div class="mt-auto p-2 grid grid-cols-2 gap-3">
+                <button onclick="clearAllFilters()" class="w-full bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-gray-200 font-bold py-3 rounded-lg transition-colors">Clear</button>
+                <button onclick="applyAllFilters()" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg transition-colors">Apply Filters</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Mailbox Message Detail -->
+    <div id="mailbox-detail-modal" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('mailbox-detail-modal')">
+        <div id="mailbox-detail-modal-content" class="absolute bottom-0 left-0 right-0 max-h-[90vh] bg-light-bg dark:bg-dark-bg rounded-t-2xl flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+             <div class="flex justify-between items-center p-4 bg-accent text-white">
+                <div class="flex items-center space-x-3">
+                    <img src="https://www.vectorlogo.zone/logos/google/google-icon.svg" class="w-8 h-8 rounded-full bg-white p-1" alt="App Icon">
+                    <div>
+                        <h2 id="mailbox-detail-title" class="text-lg font-bold">Message</h2>
+                        <p class="text-xs opacity-80">Reoffy Pakistan</p>
+                    </div>
+                </div>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('mailbox-detail-modal')"></i>
+            </div>
+            <div class="overflow-y-auto no-scrollbar p-4 space-y-4">
+                <img id="mailbox-detail-image" src="" class="w-full h-48 object-cover rounded-lg hidden" alt="Announcement Image">
+                <p id="mailbox-detail-body" class="text-gray-700 dark:text-gray-300 leading-relaxed whitespace-pre-wrap"></p>
+                <a id="mailbox-detail-link" href="#" target="_blank" class="w-full bg-accent hover:bg-accent-dark text-white font-bold py-3 rounded-lg transition-colors text-center hidden">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL: Boost Options -->
+    <div id="boost-options-modal" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('boost-options-modal')">
+        <div id="boost-options-modal-content" class="absolute bottom-0 left-0 right-0 bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Boost Your Ad</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('boost-options-modal')"></i>
+            </div>
+            <div class="space-y-3">
+                <p class="text-sm text-gray-600 dark:text-gray-400">Choose a duration to feature your ad at the top of the listings. Your current boost credits: <span id="boost-credits-count" class="font-bold text-yellow-500">0</span></p>
+                <button onclick="confirmBoost(3, 3)" class="w-full text-left p-4 bg-light-surface dark:bg-dark-surface rounded-lg border dark:border-dark-border hover:border-accent">
+                    <p class="font-bold text-lg">3 Days Boost</p>
+                    <p class="text-sm text-yellow-500 font-semibold">Cost: 3 Boost Credits</p>
+                </button>
+                <button onclick="confirmBoost(6, 6)" class="w-full text-left p-4 bg-light-surface dark:bg-dark-surface rounded-lg border dark:border-dark-border hover:border-accent">
+                    <p class="font-bold text-lg">6 Days Boost</p>
+                    <p class="text-sm text-yellow-500 font-semibold">Cost: 6 Boost Credits</p>
+                </button>
+                <button onclick="confirmBoost(9, 9)" class="w-full text-left p-4 bg-light-surface dark:bg-dark-surface rounded-lg border dark:border-dark-border hover:border-accent">
+                    <p class="font-bold text-lg">9 Days Boost</p>
+                    <p class="text-sm text-yellow-500 font-semibold">Cost: 9 Boost Credits</p>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- MODAL: Screenshot Preview -->
+    <div id="screenshot-preview-modal" class="modal fixed inset-0 bg-black z-[200] hidden flex items-center justify-center" onclick="closeModal('screenshot-preview-modal')">
+        <div class="relative w-full h-full flex items-center justify-center" onclick="event.stopPropagation()">
+             <button class="absolute top-4 right-4 text-white text-3xl z-10 p-2 bg-black/50 rounded-full" onclick="closeModal('screenshot-preview-modal')">
+                <i class="bi bi-x-lg"></i>
+            </button>
+            <img id="screenshot-preview-img" src="" class="max-w-full max-h-full object-contain">
+        </div>
+    </div>
+
+    <!-- MODAL: Help Center -->
+    <div id="help-center-modal" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('help-center-modal')">
+        <div id="help-center-modal-content" class="absolute bottom-0 left-0 right-0 bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Help Center</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('help-center-modal')"></i>
+            </div>
+            <div id="help-center-links" class="space-y-3">
+                <!-- Links will be populated here -->
+                <p class="text-center text-gray-500">Loading support options...</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Rate & Review (Updated for Trust Score) -->
+    <div id="rate-review-modal" class="modal fixed inset-0 bg-black/50 z-[101] hidden" onclick="closeModal('rate-review-modal')">
+        <div id="rate-review-modal-content" class="absolute bottom-0 left-0 right-0 bg-light-bg dark:bg-dark-bg rounded-t-2xl p-4 flex flex-col transform translate-y-full transition-transform duration-300" onclick="event.stopPropagation()">
+             <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold">Rate Trustworthiness</h2>
+                <i class="bi bi-x-lg text-2xl cursor-pointer" onclick="closeModal('rate-review-modal')"></i>
+            </div>
+            <div class="space-y-4">
+                <div class="text-center">
+                    <p class="text-sm text-gray-500 mb-2">How trustworthy was this seller?</p>
+                    <div class="star-rating">
+                        <input type="radio" id="star5" name="rating" value="5" /><label for="star5" title="Excellent (5.0 Pts)">&#9733;</label>
+                        <input type="radio" id="star4" name="rating" value="4" /><label for="star4" title="Good (3.5 Pts)">&#9733;</label>
+                        <input type="radio" id="star3" name="rating" value="3" /><label for="star3" title="Average (2.0 Pts)">&#9733;</label>
+                        <input type="radio" id="star2" name="rating" value="2" /><label for="star2" title="Poor (1.0 Pt)">&#9733;</label>
+                        <input type="radio" id="star1" name="rating" value="1" /><label for="star1" title="Bad (0.5 Pt)">&#9733;</label>
+                    </div>
+                    <p class="text-xs text-gray-400 mt-1">This adds points to their Trust Score.</p>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Feedback Type</label>
+                    <select id="review-type" class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3">
+                        <option value="good">Good Experience</option>
+                        <option value="scam">Report Scam/Spam</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-1">Your Review</label>
+                    <textarea id="review-text" rows="3" placeholder="Share your experience..." class="w-full bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border rounded-lg p-3"></textarea>
+                </div>
+                <button id="submit-review-btn" onclick="submitReview()" class="w-full bg-accent text-white font-bold py-3 rounded-lg">Submit Review</button>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Main App Script -->
+    <script type="module" src="script.js"></script>
+    
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+          window.addEventListener('load', () => {
+            navigator.serviceWorker.register('sw.js').then(registration => {
+              console.log('ServiceWorker registration successful');
+            }).catch(err => {
+              console.log('ServiceWorker registration failed: ', err);
+            });
+          });
+        }
+    </script>
+
+</body>
+</html>
